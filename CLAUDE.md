@@ -4,7 +4,7 @@
 
 ## 프로젝트
 
-- **SAGE** — 금융 뉴스 문장을 클릭 한 번으로 사용자 레벨에 맞게 paraphrase 해주는 학습 플랫폼.
+- **SAGE** — **미국 주식** 뉴스(영어)를 한국어 번역으로 보여 주고, 문장·용어를 클릭 한 번으로 사용자 레벨에 맞게 한국어로 paraphrase 해주는 학습 플랫폼. 기사마다 "원문 보기"로 영어 원문 전환, 뜻은 항상 한국어로 `한국어 (영어)` + 밑줄 + 뜻(PLAN.md §1-A).
 - Frontend: `frontend/` — React + Vite + TypeScript + Tailwind CSS, 상태관리 Zustand(+TanStack Query 예정).
 - Backend: FastAPI + SQLAlchemy + Alembic + PostgreSQL (PLAN.md §3, §4 참고). 아직 미착수 시 최신 상태는 실제 디렉토리로 확인.
 - UI 문구는 전부 한국어. 컴포넌트/변수명은 영어.
