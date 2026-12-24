@@ -10,6 +10,7 @@ from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
 from app.models.article import Article  # noqa: F401 — create_all 이 articles 테이블을 알도록
+from app.models.term_cache import TermCache  # noqa: F401 — create_all 이 term_cache 테이블을 알도록
 from app.models.user import User  # noqa: F401 — create_all 이 users 테이블을 알도록
 
 # .env 의 DATABASE_URL 에서 DB 이름만 sage_test 로 바꾼다

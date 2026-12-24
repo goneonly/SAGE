@@ -14,7 +14,7 @@ from app.db.base import Base
 # 모델을 import 해야 Base.metadata 에 테이블이 등록돼 autogenerate 가 비교할 수 있다(새 모델도 여기 추가)
 from app.models.user import User  # noqa: F401
 from app.models.article import Article  # noqa: F401
-
+from app.models.term_cache import TermCache  # noqa: F401
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

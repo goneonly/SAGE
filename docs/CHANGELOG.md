@@ -2,6 +2,13 @@
 
 커밋마다 무엇이 추가·변경·수정됐는지 기록한다. 최신 항목이 위. 작성 규칙은 [CLAUDE.md](../CLAUDE.md) "규칙" 참고.
 
+## feat: 용어 설명 캐시 테이블이랑 저장, 꺼내기 기능 추가 (2026-12-24)
+
+### 추가
+- 설명 캐시 테이블 — 이름표(`cache_key`) 중복 금지, 기사가 지워지면 그 기사의 문장 설명도 함께 삭제 (`backend/app/models/term_cache.py`, `backend/alembic/versions/b6515fe3410c_create_term_cache_table.py`, `backend/alembic/env.py`)
+- 캐시 서비스 — 대소문자와 공백을 통일해 이름표를 만들고, 레벨과 기사별로 설명을 저장하고 꺼내기. 동시에 저장되면 먼저 저장된 설명을 돌려줌 (`backend/app/services/cache_service.py`)
+- 캐시 테스트 7개 (`backend/tests/test_cache_service.py`, `backend/tests/conftest.py`)
+
 ## chore: 미국 주식 전용으로 방향 바꾼 내용 문서에 반영 (2026-12-06)
 
 ### 변경
