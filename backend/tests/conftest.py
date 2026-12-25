@@ -10,6 +10,7 @@ from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
 from app.models.article import Article  # noqa: F401 — create_all 이 articles 테이블을 알도록
+from app.models.paraphrase_usage import ParaphraseUsage  # noqa: F401 — create_all 이 paraphrase_usage 테이블을 알도록
 from app.models.term_cache import TermCache  # noqa: F401 — create_all 이 term_cache 테이블을 알도록
 from app.models.user import User  # noqa: F401 — create_all 이 users 테이블을 알도록
 

@@ -2,7 +2,7 @@
 
     cd backend
     .venv/bin/python -m evals.run_paraphrase_eval --fixture evals/fixtures/sample_outputs.json   # 저장된 답으로 채점(지금 가능)
-    .venv/bin/python -m evals.run_paraphrase_eval                                                # 실제 Claude 호출로 채점(Day 7 이후)
+    .venv/bin/python -m evals.run_paraphrase_eval                                                # 실제 Claude 호출로 채점(Day 16 이후)
 
 통과율이 --min-pass(기본 0.9) 아래면 종료 코드 1 — 프롬프트를 고친 뒤 이 값이 떨어지면 되돌린다.
 """
@@ -24,9 +24,9 @@ def load_generator(fixture: str | None):
         outputs = json.loads(Path(fixture).read_text(encoding="utf-8"))
         return lambda case, level: outputs.get(case["id"], {}).get(level, "")
     try:
-        from app.services.claude_service import paraphrase  # Day 7 에서 만든다
+        from app.services.claude_service import paraphrase  # Day 16 에서 만든다
     except ImportError:
-        sys.exit("app.services.claude_service.paraphrase 가 아직 없습니다(Day 7). --fixture 로 저장된 답을 채점하세요.")
+        sys.exit("app.services.claude_service.paraphrase 가 아직 없습니다(Day 16). --fixture 로 저장된 답을 채점하세요.")
     return lambda case, level: paraphrase(case["term"], level, case["context"])
 
 
