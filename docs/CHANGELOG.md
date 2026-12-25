@@ -2,6 +2,17 @@
 
 커밋마다 무엇이 추가·변경·수정됐는지 기록한다. 최신 항목이 위. 작성 규칙은 [CLAUDE.md](../CLAUDE.md) "규칙" 참고.
 
+## feat: 용어를 누르면 쉬운 설명을 돌려주는 API 추가 (2026-12-25)
+
+### 추가
+- `POST /api/paraphrase` — 캐시에 있으면 바로 주고, 없으면 새로 만들어 저장한 뒤 반환. 로그인 필요, 레벨은 로그인한 사용자 것을 사용. 준비된 설명이 없으면 저장하지 않고 `ready=false` (`backend/app/api/routes/paraphrase.py`, `backend/app/schemas/paraphrase.py`, `backend/app/main.py`)
+- 임시 설명 생성기 — 미국 금융 용어 12개의 레벨별 설명을 돌려줌. Claude 는 Day 16 에 연결 (`backend/app/services/explanation_service.py`, `backend/app/services/sample_terms.json`)
+- 하루 횟수 제한 — 새로 만든 설명만 세고 한국 시각 자정에 초기화, 넘으면 429. 기본 30번이고 설정으로 변경 가능 (`backend/app/models/paraphrase_usage.py`, `backend/app/services/usage_service.py`, `backend/app/core/config.py`, `backend/alembic/versions/4882da306ddd_create_paraphrase_usage_table.py`, `backend/alembic/env.py`)
+- 설명 API 테스트 10개 (`backend/tests/test_paraphrase.py`, `backend/tests/conftest.py`)
+
+### 수정
+- Claude 연결 시점이 Day 7 로 남아 있던 주석을 Day 16 으로 정정 (`.github/workflows/backend-ci.yml`, `backend/evals/run_paraphrase_eval.py`)
+
 ## feat: 용어 설명 캐시 테이블이랑 저장, 꺼내기 기능 추가 (2026-12-24)
 
 ### 추가

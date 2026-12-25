@@ -65,6 +65,6 @@ jobs:
       - name: Tests
         run: pytest -q
 
-      # paraphrase 평가 루프 — 지금은 저장된 답(fixture)으로 채점. Day 7 이후 실제 응답을 fixture 로 저장해 기준선으로 쓴다
+      # paraphrase 평가 루프 — 지금은 저장된 답(fixture)으로 채점. Day 16 이후 실제 응답을 fixture 로 저장해 기준선으로 쓴다
       - name: Paraphrase eval (fixture)
         run: python -m evals.run_paraphrase_eval --fixture evals/fixtures/sample_outputs.json

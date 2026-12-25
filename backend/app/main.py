@@ -1,12 +1,14 @@
-# 서버 진입점 — FastAPI 앱을 만들고 라우터(auth·news)를 연결, 루트·헬스체크 제공
+# 서버 진입점 — FastAPI 앱을 만들고 라우터(auth·news·paraphrase)를 연결, 루트·헬스체크 제공
 
 from fastapi import FastAPI
 from app.api.routes.auth import router as auth_router
 from app.api.routes.news import router as news_router
+from app.api.routes.paraphrase import router as paraphrase_router
 
 app = FastAPI(title="SAGE API", version="0.1.0")
 app.include_router(auth_router)
 app.include_router(news_router)
+app.include_router(paraphrase_router)
 
 
 @app.get("/")
