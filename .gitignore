@@ -4,8 +4,19 @@ Thumbs.db
 
 # 환경 변수 (비밀값은 .env만 — 커밋 금지, PLAN.md §12)
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# 인증서·비밀키
+*.pem
+*.key
+*.p12
+credentials*.json
+
+# DB 백업(회원 정보가 들어 있을 수 있음)
+*.sql
+*.dump
+*.sqlite3
 
 # Node
 node_modules/
@@ -18,6 +29,9 @@ build/
 __pycache__/
 .venv/
 *.pyc
+.pytest_cache/
+.coverage
+htmlcov/
 
 # 에디터
 .vscode/*
@@ -30,6 +44,9 @@ __pycache__/
 
 # 외부 저장소 클론 (자체 .git 포함 — 커밋 금지)
 claude-code-action/
+
+# 배포 도구 로컬 설정
+.vercel/
 
 # 로컬 캐시
 .cache/
